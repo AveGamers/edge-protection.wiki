@@ -2,13 +2,12 @@
 
 Full lists: [deploy guide](https://github.com/AveGamers/edge-protection/blob/main/docs/deploy-guide.md#known-limitations) and [accepted residual risks](https://github.com/AveGamers/edge-protection/blob/main/docs/operations.md#accepted-residual-risks).
 
-- **IPv4 tunnel addresses only.** See [Connect a backend](https://github.com/AveGamers/edge-protection/blob/main/docs/operations.md#connect-a-backend-wireguard-tunnel).
-- **One backend connects to one edge** this way (fixed routing table 51820 on the backend).
-- **IPv6 forwarding is off by default.** IPv6 backends of DNAT-forwarded services need manual setup. See [Installer and kernel settings](https://github.com/AveGamers/edge-protection/blob/main/docs/operations.md#installer-and-kernel-settings).
-- **Stock Bedrock Dedicated Server is not supported through the tunnel.** It cannot bind to one address. Put Geyser in front, or reach it directly.
-- **Sessions are kept in memory.** An edged restart or update signs everyone out. See [sessions](https://github.com/AveGamers/edge-protection/blob/main/docs/security-model.md#sessions).
-- **The update health check misses gate and edge-sentry.** After an update run `systemctl is-active gate edge-sentry`.
-- **monitoring-setup continues when the package-list refresh fails.** The observability install does not abort. Check that Prometheus, Alertmanager and Grafana are running.
+- **One backend connects to one edge** through a tunnel (fixed routing table 51820 on the backend).
+- **A UDP server on `0.0.0.0`** (for example the Bedrock Dedicated Server) needs its port listed under the tunnel's UDP ports. It is then not reachable directly on the backend.
+- **IPv6 backends** need the tunnel's optional IPv6 address and a second (IPv6) backend in the service.
 - **DNAT matches the WAN interface and port**, not a specific listen address.
+- **Sessions do not survive an edged crash.** Updates and planned restarts keep them.
+- **After an update rollback**, `update.sh` checks health, not the running release version. A rollback to a release from before saved protection levels leaves XDP in dry-run; re-enable enforcement by hand.
+- **Backups stay on the node.** Copy them off regularly, see [Self-backups](https://github.com/AveGamers/edge-protection/blob/main/docs/operations.md#self-backups).
 
-Tracked as GitHub issues: see the [issue list](https://github.com/AveGamers/edge-protection/issues). Report new ones via [[Home]].
+Issues are tracked on GitHub: see the [issue list](https://github.com/AveGamers/edge-protection/issues). Report new ones via [[Home]].

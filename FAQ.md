@@ -13,7 +13,16 @@ Yes. WireGuard is the default, not mandatory. An endpoint can use the `direct` t
 Debian 13/12 or Ubuntu, x86_64, systemd. For XDP the kernel must expose BTF (`/sys/kernel/btf/vmlinux`). See [README](https://github.com/AveGamers/edge-protection/blob/main/README.md#installation).
 
 **How do I update?**
-`sudo edge-update` (or `sudo edge-update <version>`; while only pre-releases exist, name the tag). It rolls back if its health check fails. Then run `systemctl is-active gate edge-sentry`. See [Updates and rollback](https://github.com/AveGamers/edge-protection/blob/main/docs/deploy-guide.md#updates-and-rollback).
+Admins see "Update available" in the dashboard (checked every 6 hours) and update with one click after confirmation under Settings, System. Or run `sudo edge-update`. It never downgrades without an explicit version, and a release may require a minimum version first. Health checks cover edged, gate and edge-sentry and roll back on failure. Sessions survive. See [Update order](https://github.com/AveGamers/edge-protection/blob/main/docs/operations.md#update-order) and [Updates and rollback](https://github.com/AveGamers/edge-protection/blob/main/docs/deploy-guide.md#updates-and-rollback).
+
+**Are there backups?**
+Yes. Daily self-backups go to `/var/backups/edge-protection`, including the dashboard state. Retention is `EDGE_BACKUP_KEEP` in `/etc/edge-protection/backup.conf` (default 30). Restore steps: [Self-backups](https://github.com/AveGamers/edge-protection/blob/main/docs/operations.md#self-backups).
+
+**Can I change the dashboard name and logo?**
+Yes, under Settings, Appearance. See [Appearance](https://github.com/AveGamers/edge-protection/blob/main/docs/operations.md#appearance).
+
+**Does it support IPv6?**
+Yes. Tunnels take an optional IPv6 address and forwarded services can have an IPv6 backend. See [Connect a backend](https://github.com/AveGamers/edge-protection/blob/main/docs/operations.md#connect-a-backend-wireguard-tunnel).
 
 **How do I uninstall?**
 `sudo edge-uninstall`.
