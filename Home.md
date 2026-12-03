@@ -16,11 +16,11 @@ This wiki is a navigation and troubleshooting layer. The documentation in the re
 
 ## Current release
 
-v0.2.0-rc3 is a pre-release. GitHub's "latest" lookup ignores pre-releases, so name the tag:
+v0.2.0-rc4 is a pre-release. GitHub's "latest" lookup ignores pre-releases, so name the tag:
 
 ```bash
 curl -fsSLo install.sh https://raw.githubusercontent.com/AveGamers/edge-protection/main/install.sh
-sudo EDGE_VERSION=v0.2.0-rc3 bash install.sh
+sudo EDGE_VERSION=v0.2.0-rc4 bash install.sh
 ```
 
 ## Reporting problems

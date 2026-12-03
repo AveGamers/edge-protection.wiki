@@ -6,7 +6,7 @@ Symptom, cause, fix. These were observed on real servers. For anything not liste
 
 ### Installer says "no release found" or the latest lookup fails
 - Cause: only pre-releases exist, or the GitHub API rate limit is hit.
-- Fix: name the tag. `sudo EDGE_VERSION=v0.2.0-rc3 bash install.sh`
+- Fix: name the tag. `sudo EDGE_VERSION=v0.2.0-rc4 bash install.sh`
 
 ### Installer waits a long time at the package step on a new VPS
 - Cause: unattended-upgrades holds the dpkg lock after first boot.
